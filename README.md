@@ -20,6 +20,12 @@ Then visit `http://localhost:8000`.
 
 The workflow in `.github/workflows/deploy.yml` publishes the repository as a static site. For this repository, the expected URL is `https://rathishcr89.github.io/crkrishnaarts/`. The first deployment may take a few minutes.
 
+### Troubleshooting: "Get Pages site failed" (404)
+
+The Pages site must be enabled once before the workflow can deploy. Open **Settings → Pages** and select **GitHub Actions** as the source, then re-run the failed workflow from the **Actions** tab. You may need repository admin access to change this setting.
+
+The workflow intentionally does not set `enablement: true` on `actions/configure-pages`: that option requires a separate token with repository administration and Pages permissions, not the default `GITHUB_TOKEN`.
+
 ## Personalize the site
 
 - Replace the sample illustrations in `index.html` with the artist's own artwork and update their descriptions.
